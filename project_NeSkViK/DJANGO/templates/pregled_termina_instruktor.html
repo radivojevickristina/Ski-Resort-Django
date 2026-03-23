@@ -1,0 +1,102 @@
+<!-- Autor:Vanja Milanović 0339/2022-->
+{% extends "korisnik_pocetna.html"%}
+{% load static %}
+	{% block header %}
+    <title>Dodati termini</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'dodatni_css/tabele+dugmad_style.css' %}" />
+    <script src="{% static 'dodatni_js/instruktor.js' %}"></script>
+	{% endblock %}
+{% block content %}
+  <div id="success-message" class="alert alert-success alert-dismissible fade show" role="alert" style="display:none;">
+    <span id="success-text"></span>
+    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+  </div>
+
+  <div>
+    <table class="podaci" id="casovi-table">
+      <caption class="h2 table-caption">Pregled svih zakazanih i održanih termina</caption>
+      <thead>
+      <tr>
+        <th data-column="skijaliste" class="sortable heads">Skijalište</th>
+        <th data-column="staza" class="sortable heads">Staza</th>
+        <th data-column="datum" class="sortable heads">Datum</th>
+        <th data-column="vremepocetka" class="heads">Vreme početka</th>
+        <th data-column="vremekraja" class="heads">Vreme kraja</th>
+        <th data-column="prijavljeno" class="sortable heads">Broj prijavljenih skijaša</th>
+        <th data-column="cena" class="sortable heads">Cena</th>
+        <th></th>
+      </tr>
+      </thead>
+      <tbody id="casovi-body">
+         {% for cas in casovi %}
+              <tr>
+          <td> {{ cas.staza.skijaliste.naziv }}</td>
+          <td>Staza {{ cas.staza.idstaza }}</td>
+          <td> {{ cas.datum }}</td>
+          <td> {{ cas.vremepocetka }}</td>
+          <td> {{ cas.vremekraja }}</td>
+          <td> {{ cas.rezervacije.count }}</td>
+          <td> {{ cas.cenacasa }}</td>
+          <td> <button class="button-ukloni" data-id="{{ cas.idcas }} " data-url="{% url 'ukloni_cas' %}">Ukloni</button></td>
+            </tr>
+          {% endfor %}
+      </tbody>
+    </table>
+  </div>
+      <div id="pagination_cas"></div>
+  <div class="button-termini-div">
+    <button class="button-dodaj">Dodaj termin</button>
+  </div>
+  <div id="error" class="alert alert-danger" style="display:none;"></div>
+  <div id="form-error" class="alert alert-danger" style="display:none;"></div>
+  <div id="divform" class="termin-form" style="display:none;">
+    <form id="termin-form" method="post">
+      {% csrf_token %}
+
+      <div id="formpt1">
+        <div class="mb-2">
+          {{ form.datum.label_tag }}
+          {{ form.datum }}
+          <span class="error-text" id="error_datum"></span>
+        </div>
+        <div class="mb-2">
+          {{ form.vremepocetka.label_tag }}
+          {{ form.vremepocetka }}
+          <span class="error-text" id="error_vremepocetka"></span>
+        </div>
+        <div class="mb-2">
+          {{ form.vremekraja.label_tag }}
+          {{ form.vremekraja }}
+          <span class="error-text" id="error_vremekraja"></span>
+        </div>
+        <button type="button" id="step1Btn" class="button-dodaj" data-url="{% url 'pregled_termina_instruktor' %}">Dalje</button>
+      </div>
+
+      <div id="formpt2" style="display:none;">
+        <div class="mb-2">
+          {{ form.staza.label_tag }}
+          {{ form.staza }}
+          <span class="error-text" id="error_staza"></span>
+        </div>
+        <div class="mb-2">
+          {{ form.velicinagrupe.label_tag }}
+          {{ form.velicinagrupe }}
+          <span class="error-text" id="error_velicinagrupe"></span>
+        </div>
+        <div class="mb-2">
+          {{ form.cenacasa.label_tag }}
+          {{ form.cenacasa }}
+          <span class="error-text" id="error_cenacasa"></span>
+        </div>
+        <div class="mb-2">
+          {{ form.opis.label_tag }}
+          {{ form.opis }}
+          <span class="error-text" id="error_opis"></span>
+        </div>
+        <span class="error-text" id="error___all__"></span>
+        <button type="button" id="step2Btn" class="button-dodaj" data-url="{% url 'pregled_termina_instruktor' %}">Zavrsi dodavanje</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

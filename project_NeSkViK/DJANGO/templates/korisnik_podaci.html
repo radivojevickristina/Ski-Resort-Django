@@ -1,0 +1,55 @@
+<!-- Autor:Vanja Milanović 0339/2022-->
+{% extends "korisnik_pocetna.html"%}
+{% load static %}
+    {% block header %}
+    <link rel="stylesheet" type="text/css" href="{% static 'dodatni_css/tabele+dugmad_style.css' %}" />
+    {% endblock %}
+{% block content %}
+  <div class="container mt-4">
+    <div>
+      <img src="{% static 'slike/usr.jpg' %}" alt="Slika 1" class="profilna-slika" />
+    </div>
+
+    <div>
+      <table class="podaci">
+        <tr>
+          <td>Korisničko ime</td>
+          <td>{{korisnik.korisnickoime}}</td>
+        </tr>
+        <tr>
+          <td>Ime i prezime</td>
+          <td>{{korisnik.ime_prezime}}</td>
+        </tr>
+        <tr>
+          <td>Email adresa</td>
+          <td>{{korisnik.email}}</td>
+        </tr>
+        <tr>
+          <td>Broj telefona</td>
+          <td>{{korisnik.telefon}}</td>
+        </tr>
+        <tr>
+          <td>Biografija</td>
+          <td class="bio">{{ korisnik.biografija|default:"/" }}</td>
+        </tr>
+        {% if is_instruktor %}
+          <tr>
+          <td>Prosečna ocena</td>
+          <td>{{avg_ocena}}</td>
+          </tr>
+          {% endif %}
+      </table>
+    </div>
+    <div class="button-termini-div">
+      {% if is_skijas %}
+      <form action="{% url 'pregled_termina_skijas' %}">
+        <button class="button-termini">Moji termini</button>
+      </form>
+      {% elif is_instruktor %}
+      <form action="{% url 'pregled_termina_instruktor' %}">
+        <button class="button-termini">Moji termini</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+{% endblock %}

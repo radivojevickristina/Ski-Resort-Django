@@ -1,0 +1,122 @@
+<!--Nera Mihajlovic 22/0211-->
+{% extends "korisnik_pocetna.html"%}
+{% load static %}
+	{% block header %}
+	<title> Vreme </title>
+	<style>
+	  ul {
+      	list-style-type: none;
+      }
+      .btn-babyblue-1 {
+        background-color: #a2d2ff;
+        color: #000;
+      }
+      .btn-babyblue-2 {
+        background-color: #82cfff;
+        color: #000;
+      }
+      .btn-babyblue-3 {
+        background-color: #62c3ff;
+        color: #000;
+      }
+      .btn-babyblue-4 {
+        background-color: #409eff;
+        color: #fff;
+      }
+    </style>
+	<script>
+	function getWeather(location) {
+		const apiKey = "beeb63985c3566628fd16406c8f3168c";
+		const currentUrl = `https://api.openweathermap.org/data/2.5/weather?q=${location},RS&appid=${apiKey}&units=metric&lang=sr`;
+		const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${location},RS&appid=${apiKey}&units=metric&lang=sr`;
+
+		function visibilityToText(meters) {
+			if (meters < 1000) return "Loša";
+			if (meters < 5000) return "Umerena";
+			if (meters < 10000) return "Dobra";
+			return "Veoma dobra";
+		}
+
+		Promise.all([fetch(currentUrl), fetch(forecastUrl)])
+			.then(responses => Promise.all(responses.map(r => r.json())))
+			.then(([currentData, forecastData]) => {
+				let html = "";
+				if (currentData.cod === 200) {
+					let rain = currentData.rain?.["1h"] ? `<p><strong>Kiša (1h):</strong> ${currentData.rain["1h"]} mm</p>` : "";
+					let snow = currentData.snow?.["1h"] ? `<p><strong>Sneg (1h):</strong> ${currentData.snow["1h"]} mm</p>` : "";
+					let wind = `<p><strong>Vetar:</strong> ${currentData.wind.speed} m/s</p>`;
+					let visibility = `<p><strong>Vidljivost:</strong> ${visibilityToText(currentData.visibility)}</p>`;
+
+					html += `
+						<h3>Trenutno vreme za ${currentData.name}</h3>
+						<p><strong>Temperatura:</strong> ${currentData.main.temp}°C</p>
+						<p><strong>Vlažnost:</strong> ${currentData.main.humidity}%</p>
+						<p><strong>Opis:</strong> ${currentData.weather[0].description}</p>
+						${wind}
+						${visibility}
+						${rain}
+						${snow}
+					`;
+				}
+				if (forecastData.cod === "200") {
+					html += `<h3>Prognoza po danima</h3><ul>`;
+					const daily = {};
+
+					forecastData.list.forEach(entry => {
+						const date = new Date(entry.dt * 1000).toLocaleDateString("sr-RS");
+						if (!daily[date]) {
+							daily[date] = { temps: [], descriptions: [], rain: 0, snow: 0, wind: [] , visibility: [] };
+						}
+						daily[date].temps.push(entry.main.temp);
+						daily[date].descriptions.push(entry.weather[0].description);
+						daily[date].wind.push(entry.wind.speed);
+						daily[date].visibility.push(entry.visibility);
+						if (entry.rain?.["3h"]) daily[date].rain += entry.rain["3h"];
+						if (entry.snow?.["3h"]) daily[date].snow += entry.snow["3h"];
+					});
+
+					Object.entries(daily).slice(0, 7).forEach(([date, values]) => {
+						const avgTemp = (values.temps.reduce((a, b) => a + b, 0) / values.temps.length).toFixed(1);
+						const desc = values.descriptions.sort((a, b) =>
+							values.descriptions.filter(v => v === a).length - values.descriptions.filter(v => v === b).length
+						).pop();
+						const avgWind = (values.wind.reduce((a, b) => a + b, 0) / values.wind.length).toFixed(1);
+						const avgVisibility = visibilityToText(Math.round(values.visibility.reduce((a, b) => a + b, 0) / values.visibility.length));
+						const rain = values.rain ? `, Kiša: ${values.rain.toFixed(1)} mm` : "";
+						const snow = values.snow ? `, Sneg: ${values.snow.toFixed(1)} mm` : "";
+
+						html += `<li><strong>${date}</strong> → ${avgTemp}°C, ${desc}, Vetar: ${avgWind} m/s, Vidljivost: ${avgVisibility}${rain}${snow}</li>`;
+					});
+
+					html += "</ul>";
+				}
+
+				document.getElementById("weather").innerHTML = html;
+			})
+			.catch(err => {
+				console.error(err);
+				document.getElementById("weather").innerHTML = "<p>Greška prilikom učitavanja podataka.</p>";
+			});
+	}
+	</script>
+{% endblock %}
+{% block content %}
+
+<div class="container my-5">
+    <h2 class="text-center mb-4">Vremenski uslovi</h2>
+
+    <div class="d-flex justify-content-center mb-3 gap-2">
+		{% for skijaliste in skijalista %}
+		<button
+			class="btn btn-babyblue-{% cycle '1' '2' '3' '4' %}"
+			onclick="getWeather('{{ skijaliste.naziv }}')">
+			{{ skijaliste.naziv }}
+		</button>
+		{% endfor %}
+    </div>
+</div>
+
+    <div id="weather" class="text-center border rounded p-4 bg-light shadow">
+        <p>Izaberite lokaciju da vidite prognozu.</p>
+    </div>
+{% endblock %}

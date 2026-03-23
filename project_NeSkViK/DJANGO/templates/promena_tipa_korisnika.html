@@ -1,0 +1,80 @@
+<!--Stefan Savic, ss220121d-->
+{% extends "korisnik_pocetna.html"%}
+{% load static %}
+{% block header %}
+    <title>Promena korisnika</title>
+{% endblock %}
+{% block content %}
+<form method="POST">
+    {% csrf_token %}
+    <div class="container">
+            <div class="col-sm-12 d-flex justify-content-center mt-3">
+                <p style="font-size: 30px;">
+                    Promena tipa korisnika
+                </p>
+            </div>
+
+            <div class="col-sm-12 d-flex justify-content-center mb-3">
+                <div class="form-group row" style="width: 600px;">
+                    <label  class="col-sm-3 col-form-label">Email address:</label>
+                    <div class="col-sm-9">
+                        <input type="email" name="email"  class="form-control" placeholder="stefan@primer.com">
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-12 d-flex justify-content-center">
+                <div class="form-group row" style="width: 600px;">
+                    <label class="col-sm-3 col-form-label">Lozinka:</label>
+                    <div class="col-sm-9">
+                        <input type="password" name="password" class="form-control" placeholder="Lozinka">
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-12 d-flex justify-content-center mt-3">
+                <div class="form-group row" style="width: 600px;">
+                    <label class="col-sm-3 col-form-label">Tip korisnika:</label>
+                    <div class="col-sm-9">
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="inputType" value="skijas" checked>
+                            <label class="form-check-label">
+                                skijas
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="inputType" value="instruktor">
+                            <label class="form-check-label">
+                                Instruktor
+                            </label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="inputType" value="prodavac">
+                            <label class="form-check-label">
+                                Prodavac ski opreme
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-12 d-flex justify-content-center mt-3">
+                <button type="submit" class="btn btn-success">Posalji</button>
+            </div>
+
+           {% if messages %}
+              <div class="col-sm-12 d-flex justify-content-center mt-3">
+                <div style="width: 600px;">
+                  {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} text-center" role="alert">
+                      {{ message }}
+                    </div>
+                  {% endfor %}
+                </div>
+              </div>
+            {% endif %}
+
+
+        </div>
+</form>
+{% endblock %}

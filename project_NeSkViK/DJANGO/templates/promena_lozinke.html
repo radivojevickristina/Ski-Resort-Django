@@ -1,0 +1,109 @@
+
+<!--Nera Mihajlovic 22/0211-->
+{% extends "gost_pocetna.html" %}
+{% load static %}
+
+{% block header %}
+<title>Promena lozinke</title>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+    const form = document.getElementById("changePasswordForm");
+    const successMsgDiv = document.getElementById("success-message");
+    const successMsgText = document.getElementById("success-text");
+    const errorDiv = document.getElementById("error");
+
+    function clearErrors() {
+        document.querySelectorAll(".error-text").forEach(el => el.textContent = "");
+        errorDiv.style.display = "none";
+        errorDiv.textContent = "";
+        successMsgDiv.style.display = "none";
+    }
+
+    function posaljiPromenu() {
+        clearErrors();
+        const data = new FormData(form);
+
+        fetch("{% url 'promena_lozinke' %}", {
+            method: "POST",
+            headers: {"X-Requested-With": "XMLHttpRequest"},
+            body: data
+        })
+        .then(r => r.json())
+        .then(res => {
+            if(res.success){
+                successMsgText.textContent = res.message;
+                successMsgDiv.style.display = "block";
+                form.reset();
+            } else if(res.errors){
+                for(const field in res.errors){
+                    const el = document.getElementById(`error_${field}`);
+                    if(el) el.textContent = res.errors[field];
+                }
+            }
+        })
+        .catch(err => {
+            errorDiv.textContent = "Došlo je do greške, pokušajte ponovo.";
+            errorDiv.style.display = "block";
+        });
+    }
+
+    form.addEventListener("submit", function(e) {
+        e.preventDefault(); // sprečava standardni submit
+        posaljiPromenu();
+    });
+});
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="container d-flex justify-content-center align-items-center my-5">
+    <div class="card p-4 shadow" style="width: 100%; max-width: 500px;">
+
+        <div id="success-message" class="alert alert-success" style="display:none;">
+            <span id="success-text"></span>
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+
+        <div id="error" class="alert alert-danger" style="display:none;"></div>
+
+        <div class="text-center mb-4">
+            <img src="{% static 'slike/logo.jpeg' %}" alt="Logo" style="height:50px; margin-bottom:10px;">
+            <h3 class="m-0">Promena lozinke</h3>
+        </div>
+
+        <form id="changePasswordForm" method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+                {{ form.username.label_tag }}
+                {{ form.username }}
+                <span class="error-text text-danger" id="error_username"></span>
+            </div>
+
+            <div class="mb-3">
+                {{ form.old_password.label_tag }}
+                {{ form.old_password }}
+                <span class="error-text text-danger" id="error_old_password"></span>
+            </div>
+
+            <div class="mb-3">
+                {{ form.new_password.label_tag }}
+                {{ form.new_password }}
+                <span class="error-text text-danger" id="error_new_password"></span>
+            </div>
+
+            <div class="mb-3">
+                {{ form.confirm_password.label_tag }}
+                {{ form.confirm_password }}
+                <span class="error-text text-danger" id="error_confirm_password"></span>
+            </div>
+
+            <button type="submit" id="changePasswordBtn" class="btn btn-primary w-100">Promeni lozinku</button>
+        </form>
+
+    </div>
+</div>
+{% endblock %}
+
+

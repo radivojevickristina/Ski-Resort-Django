@@ -1,0 +1,126 @@
+/*Vanja Milanovic 22/0339*/
+.podaci {
+    width: 50%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    padding: 10px;
+    background: white;
+    border: #074463;
+    border-width: 2px;
+    border-style: solid;
+}
+.podaci td{
+    border: #074463;
+    font-size: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border-width: 1px;
+    border-style: solid;
+    min-width: 130px;
+    padding: 3px;
+
+}
+.podaci th{
+    border: #074463;
+    font-size: 20px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    border-width: 1px;
+    border-style: solid;
+    font-weight: bold;
+    min-width: 130px;
+    padding: 3px;
+}
+.button-termini, .button-dodaj, .button-dalje, .button-ukloni{
+    color:#0c4a6e;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 20px;
+    box-sizing: border-box;
+    width:150px;
+    align-self: center;
+    margin: 5px;
+
+}
+.button-termini{
+    float: left;
+}
+.button-ocena, .button-rezervacija, .button-ocena1 {
+    color:#0c4a6e;
+    padding: 12px;
+    border: none;
+    margin: auto;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 20px;
+    box-sizing: border-box;
+    display: block;
+    width:120px
+}
+.profilna-slika{
+    width:100px;
+}
+.button-termini-div{
+    margin-top: 20px;
+    text-align: left;
+
+}
+.table-caption {
+    caption-side: top;
+    text-align: center;
+    margin-bottom: 10px;
+    color: #0c4a6e;
+    font-weight: bold;
+}
+.ocena-form, .termin-form {
+  margin-top: 20px;
+  padding: 15px;
+  background: #eef6fa;
+  border: 2px solid #0c4a6e;
+  border-radius: 8px;
+  width: 50%;
+}
+.ocena-select{
+    width: 60px !important;
+}
+
+#pagination_cas {
+  margin-top: 10px;
+  text-align: center;
+}
+
+#pagination_cas .page-btn {
+  margin: 2px;
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  background: #f8f8f8;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+#pagination_cas .page-btn:disabled {
+  background: #0c4a6e;
+  color: white;
+  cursor: default;
+}
+
+th.sortable {
+  cursor: pointer;
+  position: relative;
+  padding-right: 20px;
+}
+
+th.sortable::after {
+  content: "";
+  position: absolute;
+  right: 5px;
+  font-size: 0.7em;
+}
+
+th.sortable.asc::after {
+  content: "▲";
+}
+
+th.sortable.desc::after {
+  content: "▼";
+}

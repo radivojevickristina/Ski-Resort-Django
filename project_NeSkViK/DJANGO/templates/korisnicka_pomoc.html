@@ -1,0 +1,51 @@
+<!--Stefan Savic, ss220121d-->
+{% extends "korisnik_pocetna.html"%}
+{% load static %}
+{% block header %}
+    <title>Korisnicka pomoc</title>
+{% endblock %}
+{% block content %}
+	<div class="container">
+		<div class="col-sm-12 d-flex justify-content-center mt-3">
+			<p style="font-size: 30px;">
+				Korisnicka pomoc
+			</p>
+		</div>
+    </div>
+    <form method="POST">
+        {% csrf_token %}
+		<div class="col-sm-12 d-flex justify-content-center mb-3">
+		    <div class="form-group" style="width: 600px;">
+			    <label for="exampleFormControlSelect1">Izaberi vrstu pomoci</label>
+			    <select class="form-control" id="exampleFormControlSelect1" name="tipproblema">
+		      		<option>Problem sa nalogom</option>
+		    		<option>Problem sa zakazivanjem</option>
+		      		<option>Problem sa biranjem opreme</option>
+		      		<option>Drugo</option>
+			    </select>
+			</div>
+		</div>
+
+		<div class="col-sm-12 d-flex justify-content-center mb-3">
+			  <div class="form-group" style="width: 600px;">
+			    <label for="exampleFormControlTextarea1">
+			    	Opis
+				</label>
+			    <textarea class="form-control" id="exampleFormControlTextarea1" rows="3" name="tekst"></textarea>
+			  </div>
+		</div>
+
+		<div class="col-sm-12 d-flex justify-content-center">
+			<button type="submit" class="btn btn-success">Posalji</button>
+		</div>
+
+        {% if poruka %}
+        <div class="col-sm-12 d-flex justify-content-center mt-3">
+            <div class="alert alert-danger text-center" role="alert" style="width: 600px;">
+                {{ poruka }}
+            </div>
+        </div>
+        {% endif %}
+
+    </form>
+{% endblock %}

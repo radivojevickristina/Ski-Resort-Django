@@ -1,0 +1,53 @@
+<!--Autor:Vanja Milanović 0339/2022-->
+{% extends "korisnik_pocetna.html"%}
+{% load static %}
+	{% block header %}
+    <title>Zakazivanje termina</title>
+    <link rel="stylesheet" type="text/css" href="{% static 'dodatni_css/tabele+dugmad_style.css' %}" />
+    <script src="{% static 'dodatni_js/cas_rezervacija.js' %}"></script>
+{% endblock %}
+{% block content %}
+  <div>
+      {% csrf_token %}
+    <table class="podaci" id="casovi-table">
+      <caption class="h2 table-caption">Dostupni termini za prijavljivanje</caption>
+        <thead>
+      <tr>
+          <th data-column="skijaliste" class="sortable heads">Skijalište</th>
+          <th data-column="staza" class="sortable heads">Staza</th>
+          <th data-column="datum" class="sortable heads">Datum</th>
+          <th data-column="vremepocetka" class="heads">Vreme početka</th>
+          <th data-column="vremekraja" class="heads">Vreme kraja</th>
+          <th data-column="instruktor" class="sortable heads">Instruktor</th>
+          <th data-column="cena" class="sortable heads">Cena</th>
+          <th data-column="velicina" class="sortable heads">Velična grupe</th>
+          <th data-column="prijavljeno" class="sortable heads">Prijavljeno skijaša</th>
+          <th data-column="opis" class="heads">Opis</th>
+      </tr>
+      </thead>
+        <tbody id="casovi-body">
+      {% for cas in casovi %}
+      <tr>
+          <td> {{ cas.staza.skijaliste.naziv }}</td>
+          <td>Staza {{ cas.staza.idstaza }}</td>
+          <td> {{ cas.datum }}</td>
+          <td> {{ cas.vremepocetka }}</td>
+          <td> {{ cas.vremekraja }}</td>
+          <td> {{ cas.instruktor.korisnik.ime_prezime }}</td>
+          <td> {{ cas.cenacasa }}</td>
+          <td> {{ cas.velicinagrupe }}</td>
+          <td> {{ cas.rezervacije.count }}</td>
+          <td> {{ cas.opis }}</td>
+          <td><button class="button-rezervacija" data-id="{{ cas.idcas }}" data-url="{% url 'rezervisi_cas' %}">Rezerviši</button></td>
+      </tr>
+          {% endfor %}
+         </tbody>
+    </table>
+      <div id="pagination_cas"></div>
+      <div id="success-message" class="alert alert-success alert-dismissible fade show mt-3" role="alert" style="display:none;">
+        <span id="success-text"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+      <div id="error" class="alert alert-danger mt-3" style="display:none;"></div>
+  </div>
+{% endblock %}

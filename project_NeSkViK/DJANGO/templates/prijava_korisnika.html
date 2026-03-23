@@ -1,0 +1,61 @@
+<!--Stefan Savic, ss220121d-->
+{% extends "korisnik_pocetna.html"%}
+{% load static %}
+{% block header %}
+	<title>Prijava korisnika</title>
+{% endblock %}
+{% block content %}
+<form method="POST">
+    {% csrf_token %}
+	<div class="container">
+		<div class="col-sm-12 d-flex justify-content-center mt-3">
+			<p style="font-size: 30px;">
+				Prijava korisnika
+			</p>
+		</div>
+
+		<div class="col-sm-12 d-flex justify-content-center mb-3">
+		    <div class="form-group" style="width: 600px;">
+			    <label for="exampleFormControlSelect1">Izaberi vrstu prijave</label>
+			    <select name="tipprijave" class="form-control" id="exampleFormControlSelect1">
+		      		<option>Drugo</option>
+		      		<option>Ne postovanje pravila</option>
+		      		<option>Ne postovanje termina</option>
+		      		<option>Ne postovanje rezervacije opreme</option>
+		      		<option>Vredjanje</option>
+		    		<option>Rasizam</option>
+			    </select>
+			</div>
+		</div>
+
+        <div class="col-sm-12 d-flex justify-content-center mb-3">
+            <div class="form-group" style="width: 600px;">
+                <label for="korisnickoime">Korisnicko ime</label>
+                <input type="text" class="form-control" id="korisnickoime" name="korisnickoime" placeholder="Unesite korisnicko ime">
+            </div>
+        </div>
+
+		<div class="col-sm-12 d-flex justify-content-center mb-3">
+			  <div class="form-group" style="width: 600px;">
+			    <label for="exampleFormControlTextarea1">
+			    	Opis prijave:
+				</label>
+			    <textarea name="opis" class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
+			  </div>
+		</div>
+
+		<div class="col-sm-12 d-flex justify-content-center">
+			<button type="submit" class="btn btn-success">Posalji</button>
+		</div>
+
+        {% if poruka %}
+        <div class="col-sm-12 d-flex justify-content-center mt-3">
+            <div class="alert alert-danger text-center" role="alert" style="width: 600px;">
+                {{ poruka }}
+            </div>
+        </div>
+        {% endif %}
+
+	</div>
+</form>
+{% endblock %}

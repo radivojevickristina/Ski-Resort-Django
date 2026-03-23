@@ -1,0 +1,179 @@
+<!-- Nera Mihajlovic 22/0211 -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Vreme</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        ul { list-style-type: none; }
+        .btn-babyblue-1 { background-color: #a2d2ff; color: #000; }
+        .btn-babyblue-2 { background-color: #82cfff; color: #000; }
+        .btn-babyblue-3 { background-color: #62c3ff; color: #000; }
+        .btn-babyblue-4 { background-color: #409eff; color: #fff; }
+    </style>
+    <script>
+        function getWeather(location) {
+            const apiKey = "beeb63985c3566628fd16406c8f3168c";
+            const currentUrl = `https://api.openweathermap.org/data/2.5/weather?q=${location},RS&appid=${apiKey}&units=metric&lang=sr`;
+            const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${location},RS&appid=${apiKey}&units=metric&lang=sr`;
+
+            function visibilityToText(meters) {
+                if (meters < 1000) return "Loša";
+                if (meters < 5000) return "Umerena";
+                if (meters < 10000) return "Dobra";
+                return "Veoma dobra";
+            }
+
+            Promise.all([fetch(currentUrl), fetch(forecastUrl)])
+                .then(responses => Promise.all(responses.map(r => r.json())))
+                .then(([currentData, forecastData]) => {
+                    let html = "";
+                    if (currentData.cod === 200) {
+                        let rain = currentData.rain?.["1h"] ? `<p><strong>Kiša (1h):</strong> ${currentData.rain["1h"]} mm</p>` : "";
+                        let snow = currentData.snow?.["1h"] ? `<p><strong>Sneg (1h):</strong> ${currentData.snow["1h"]} mm</p>` : "";
+                        let wind = `<p><strong>Vetar:</strong> ${currentData.wind.speed} m/s</p>`;
+                        let visibility = `<p><strong>Vidljivost:</strong> ${visibilityToText(currentData.visibility)}</p>`;
+
+                        html += `
+                            <h3>Trenutno vreme za ${currentData.name}</h3>
+                            <p><strong>Temperatura:</strong> ${currentData.main.temp}°C</p>
+                            <p><strong>Vlažnost:</strong> ${currentData.main.humidity}%</p>
+                            <p><strong>Opis:</strong> ${currentData.weather[0].description}</p>
+                            ${wind}
+                            ${visibility}
+                            ${rain}
+                            ${snow}
+                        `;
+                    }
+
+                    if (forecastData.cod === "200") {
+                        html += `<h3>Prognoza po danima</h3><ul>`;
+                        const daily = {};
+
+                        forecastData.list.forEach(entry => {
+                            const date = new Date(entry.dt * 1000).toLocaleDateString("sr-RS");
+                            if (!daily[date]) daily[date] = { temps: [], descriptions: [], rain: 0, snow: 0, wind: [], visibility: [] };
+                            daily[date].temps.push(entry.main.temp);
+                            daily[date].descriptions.push(entry.weather[0].description);
+                            daily[date].wind.push(entry.wind.speed);
+                            daily[date].visibility.push(entry.visibility);
+                            if (entry.rain?.["3h"]) daily[date].rain += entry.rain["3h"];
+                            if (entry.snow?.["3h"]) daily[date].snow += entry.snow["3h"];
+                        });
+
+                        Object.entries(daily).slice(0, 7).forEach(([date, values]) => {
+                            const avgTemp = (values.temps.reduce((a,b)=>a+b,0)/values.temps.length).toFixed(1);
+                            const desc = values.descriptions.sort((a,b)=>values.descriptions.filter(v=>v===a).length-values.descriptions.filter(v=>v===b).length).pop();
+                            const avgWind = (values.wind.reduce((a,b)=>a+b,0)/values.wind.length).toFixed(1);
+                            const avgVisibility = visibilityToText(Math.round(values.visibility.reduce((a,b)=>a+b,0)/values.visibility.length));
+                            const rain = values.rain ? `, Kiša: ${values.rain.toFixed(1)} mm` : "";
+                            const snow = values.snow ? `, Sneg: ${values.snow.toFixed(1)} mm` : "";
+
+                            html += `<li><strong>${date}</strong> → ${avgTemp}°C, ${desc}, Vetar: ${avgWind} m/s, Vidljivost: ${avgVisibility}${rain}${snow}</li>`;
+                        });
+
+                        html += "</ul>";
+                    }
+
+                    document.getElementById("weather").innerHTML = html;
+                })
+                .catch(err => {
+                    console.error(err);
+                    document.getElementById("weather").innerHTML = "<p>Greška prilikom učitavanja podataka.</p>";
+                });
+        }
+    </script>
+</head>
+<body>
+
+   <div class="container">
+        <div id="header" class="row">
+            <div class="col-sm-12" style="background-color: aliceblue;">
+                <nav class="navbar navbar-expand-sm navbar-light">
+                    <a class="navbar-brand" href="{% url 'pocetnaProdavac' %}">
+                        <img src="{% static 'slike/logo.jpeg' %}" alt="Logo" style="max-width: 100px;">
+                    </a>
+                    <ul class="navbar-nav">
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{% url 'pocetnaProdavac' %}">Pocetna</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="{% url 'pregledOpreme' %}">Pregled opreme</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="btn btn-basic dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Pregled rezervacija
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{% url 'pregledRezervacija' %}?tip=na_cekanju">Na cekanju</a></li>
+                                <li><a class="dropdown-item" href="{% url 'pregledRezervacija' %}?tip=buduce">Trenutne</a></li>
+                                <li><a class="dropdown-item" href="{% url 'pregledRezervacija' %}?tip=zavrsene">Završene</a></li>
+                                <li><a class="dropdown-item" href="{% url 'pregledRezervacija' %}?tip=odbijene">Otkazane</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+							<a class="nav-link active" href="{% url 'vremeProdavac' %}"> Vreme </a>
+						</li>
+
+                    </ul>
+
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item dropdown">
+                            <a class="btn btn-basic dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Moj profil
+                            </a>
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="{% url 'pocetnaProdavac' %}">Licni podaci</a></li>
+                                <li><a class="dropdown-item" href="{% url 'korisnicka_pomoc' %}">Pomoc</a></li>
+                                <li><a class="dropdown-item" href="{% url 'prijava_korisnika' %}">Prijava korisnika</a></li>
+                                <li><a class="dropdown-item" href="{% url 'promena_tipa_korisnika' %}">Promena tipa</a></li>
+                                <li><a class="dropdown-item" href="{% url 'logout' %}" data-bs-toggle="modal" data-bs-target="#logoutModal">Odjava</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    {% block content %}
+<div class="container my-5">
+    <h2 class="text-center mb-4">Vremenski uslovi</h2>
+
+    <div class="d-flex justify-content-center mb-3 gap-2">
+        {% for skijaliste in skijalista %}
+        <button class="btn btn-babyblue-{% cycle '1' '2' '3' '4' %}" onclick="getWeather('{{ skijaliste.naziv }}')">
+            {{ skijaliste.naziv }}
+        </button>
+        {% endfor %}
+    </div>
+
+    <div id="weather" class="text-center border rounded p-4 bg-light shadow">
+        <p>Izaberite lokaciju da vidite prognozu.</p>
+    </div>
+</div>
+{% endblock %}
+
+     <div class="modal fade" id="logoutModal" tabindex="-1" aria-labelledby="logoutModalLabel" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="logoutModalLabel">Potvrda odjave</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zatvori"></button>
+          </div>
+          <div class="modal-body">
+            Da li želite da se izlogujete?
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Otkaži</button>
+            <a href="{% url 'korisnik_login' %}" class="btn btn-danger">Izloguj se</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,17 @@
+{% extends "korisnik_pocetna.html"%}
+{% load static %}
+<!DOCTYPE html>
+{% block header %}
+    <title>Korisnicka pomoc</title>
+{% endblock %}
+{% block content %}
+    {% if messages %}
+      <div class="col-sm-12 d-flex justify-content-center mt-3">
+        <div style="width: 600px; font-size: 3rem; text-align: center; font-weight: bold;">
+          {% for message in messages %}
+            {{ message }}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends "korisnik_pocetna.html"%}
+{% load static %}
+	{% block header %}
+<!-- Autor:Vanja Milanović 0339/2022-->
+  <title>Rezervisani termini</title>
+  <link rel="stylesheet" type="text/css" href="{% static 'dodatni_css/tabele+dugmad_style.css' %}">
+  <script src="{% static 'dodatni_js/cas_ocena.js' %}"></script>
+{% endblock %}
+{%  block content %}
+    <div>
+      <table class="podaci" id="rezervacije-table">
+        <caption class="h2 table-caption">Pregled svih zakazanih i održanih termina</caption>
+      <thead>
+        <tr>
+          <th data-column="skijaliste" class="sortable heads">Skijalište</th>
+          <th data-column="staza" class="sortable heads">Staza</th>
+          <th data-column="datum" class="sortable heads">Datum</th>
+          <th data-column="vremepocetka" class="heads">Vreme početka</th>
+          <th data-column="vremekraja" class="heads">Vreme kraja</th>
+          <th data-column="instruktor" class="sortable heads">Instruktor</th>
+          <th data-column="cena" class="sortable heads">Cena</th>
+          <th data-column="status" class="sortable heads">Status</th>
+          <th data-column="ocena" class="sortable heads">Ocena</th>
+          <th data-column="komentar" class="heads">Komentar</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="rezervacije-body">
+        {% for rezervacija in rezervacije %}
+        <tr data-idc="{{ rezervacija.cas.idcas }}" data-ids="{{ rezervacija.idskijas }}">
+          <td>{{ rezervacija.cas.staza.skijaliste.naziv }}</td>
+          <td>Staza {{ rezervacija.cas.staza.idstaza }}</td>
+          <td>{{ rezervacija.cas.datum }}</td>
+          <td>{{ rezervacija.cas.vremepocetka }}</td>
+          <td>{{ rezervacija.cas.vremekraja }}</td>
+          <td>{{ rezervacija.cas.instruktor.korisnik.ime_prezime }}</td>
+          <td>{{ rezervacija.cas.cenacasa }}</td>
+          <td>{{ rezervacija.status }}</td>
+          <td class="ocena-broj">{{ rezervacija.ocena.broj|default:"/" }}</td>
+          <td class="ocena-komentar">{{ rezervacija.ocena.komentar|default:"/" }}</td>
+          <td>
+            <button class="button-ocena"
+                    data-ocena="{{ rezervacija.ocena.broj|default:'0' }}"
+                    data-ids="{{ rezervacija.idskijas }}"
+                    data-idc="{{ rezervacija.cas.idcas }}"
+                    data-status="{{ rezervacija.status }}">
+              Oceni
+            </button>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+<div id="pagination_cas"></div>
+    </div>
+        {% csrf_token %}
+    <div id="ocena-form" class="ocena-form" style="display: none;">
+      <form id="ocena-form1">
+        <div class="mb-2">
+          {{ form.broj.label_tag }}
+          {{ form.broj }}
+        </div>
+        <div class="mb-2">
+          {{ form.komentar.label_tag }}
+          {{ form.komentar }}
+        </div>
+        <button type="button" class="button-ocena1" id="btocena" data-url="{% url 'pregled_termina_skijas' %}">Pošalji</button>
+      </form>
+    </div>
+      <div id="success-message" class="alert alert-success alert-dismissible fade show mt-3" role="alert" style="display:none;">
+        <span id="success-text"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+      </div>
+      <div id="error" class="alert alert-danger mt-3" style="display:none;"></div>
+  {% endblock %}

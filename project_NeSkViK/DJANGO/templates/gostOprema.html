@@ -1,0 +1,101 @@
+<!--Nera Mihajlovic 22/0211-->
+<!-- Nera Mihajlovic 22/0211 -->
+{% extends "gost_pocetna.html" %}
+{% load static %}
+
+{% block content %}
+<style>
+  .card-img-top {
+      max-height: 180px;
+      object-fit: contain;
+  }
+</style>
+
+<div class="container mt-5">
+    <h2 class="mb-4">Ponuda skija</h2>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="{% static 'slike/11skije.png' %}" class="card-img-top" alt="Skije A">
+                <div class="card-body">
+                    <h5 class="card-title">Skije A</h5>
+                    <p class="card-text">Cena: 1200 RSD</p>
+                    <p class="card-text text-muted">Za rezervaciju, molimo ulogujte se.</p>
+                    <a href="{% url 'korisnik_login' %}" class="btn btn-primary">Rezerviši</a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="{% static 'slike/11skije.png' %}" class="card-img-top" alt="Skije B">
+                <div class="card-body">
+                    <h5 class="card-title">Skije B</h5>
+                    <p class="card-text">Cena: 1500 RSD</p>
+                    <p class="card-text text-muted">Za rezervaciju, molimo ulogujte se.</p>
+                    <a href="{% url 'korisnik_login' %}" class="btn btn-primary">Rezerviši</a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="{% static 'slike/11skije.png' %}" class="card-img-top" alt="Skije C">
+                <div class="card-body">
+                    <h5 class="card-title">Skije C</h5>
+                    <p class="card-text">Cena: 1300 RSD</p>
+                    <p class="card-text text-muted">Za rezervaciju, molimo ulogujte se.</p>
+                    <a href="{% url 'korisnik_login' %}" class="btn btn-primary">Rezerviši</a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="{% static 'slike/11skije.png' %}" class="card-img-top" alt="Skije D">
+                <div class="card-body">
+                    <h5 class="card-title">Skije D</h5>
+                    <p class="card-text">Cena: 1600 RSD</p>
+                    <p class="card-text text-muted">Za rezervaciju, molimo ulogujte se.</p>
+                    <a href="{% url 'korisnik_login' %}" class="btn btn-primary">Rezerviši</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="{% static 'slike/11skije.png' %}" class="card-img-top" alt="Skije E">
+                <div class="card-body">
+                    <h5 class="card-title">Skije E</h5>
+                    <p class="card-text">Cena: 1400 RSD</p>
+                    <p class="card-text text-muted">Za rezervaciju, molimo ulogujte se.</p>
+                    <a href="{% url 'korisnik_login' %}" class="btn btn-primary">Rezerviši</a>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-md-4 mb-4">
+            <div class="card h-100">
+                <img src="{% static 'slike/11skije.png' %}" class="card-img-top" alt="Skije F">
+                <div class="card-body">
+                    <h5 class="card-title">Skije F</h5>
+                    <p class="card-text">Cena: 1700 RSD</p>
+                    <p class="card-text text-muted">Za rezervaciju, molimo ulogujte se.</p>
+                    <a href="{% url 'korisnik_login' %}" class="btn btn-primary">Rezerviši</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <p>Za veći asortiman skija posetite našu <a href="{% url 'korisnik_login' %}">stranicu sa opremom</a>.</p>
+    </div>
+</div>
+{% endblock %}
+
