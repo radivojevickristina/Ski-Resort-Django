@@ -26,7 +26,7 @@
     </style>
 	<script>
 	function getWeather(location) {
-		const apiKey = "beeb63985c3566628fd16406c8f3168c";
+		const apiKey = "{{ OPENWEATHER_API_KEY }}";
 		const currentUrl = `https://api.openweathermap.org/data/2.5/weather?q=${location},RS&appid=${apiKey}&units=metric&lang=sr`;
 		const forecastUrl = `https://api.openweathermap.org/data/2.5/forecast?q=${location},RS&appid=${apiKey}&units=metric&lang=sr`;
 
